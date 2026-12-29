@@ -16,9 +16,6 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 ### Viewer playback controls & autoplay fallback
 ![Northstar viewer playback controls](docs/assets/screenshots/desktop-viewer-controls.png)
 
-### Dark Glass Emblem logo (`32px`, `64px`, `160px`)
-![Northstar logo scale preview](docs/assets/screenshots/logo-detail.png)
-
 ## v1.0 Beta Highlights
 
 - **Refined UI & branding:** New zero-asset inline SVG Dark Glass Emblem logo, bold topbar wordmark, settings gear/panel anchored inside the stream window, hidden idle `LIVE` badge, and clear empty-state messages.
