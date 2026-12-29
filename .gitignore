@@ -19,3 +19,4 @@
 # Local engineering assessment and uncommitted change log
 /ENGINEERING_ASSESSMENT.md
 /UNCOMMITTED_CHANGES.md
+*.local.md
