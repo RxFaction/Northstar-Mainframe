@@ -90,7 +90,9 @@ function getLocalIPv4Addresses() {
   for (const entries of Object.values(networkInterfaces())) {
     for (const entry of entries || []) {
       const isV4 = entry.family === 'IPv4' || entry.family === 4;
-      if (isV4 && !entry.internal) addresses.add(entry.address);
+      if (isV4 && !entry.internal && !entry.address.startsWith('169.254.')) {
+        addresses.add(entry.address);
+      }
     }
   }
   return [...addresses];
@@ -155,14 +157,29 @@ async function main() {
     windowsHide: true
   });
 
-  await new Promise((resolve, reject) => {
-    child.once('error', reject);
-    child.once('exit', (code, signal) => {
-      if (typeof code === 'number') process.exitCode = code;
-      else if (signal && signal !== 'SIGINT') process.exitCode = 1;
-      resolve();
+  const forwardSignal = signal => {
+    if (!child.killed) {
+      try { child.kill(signal); } catch {}
+    }
+  };
+  const onSigint = () => forwardSignal('SIGINT');
+  const onSigterm = () => forwardSignal('SIGTERM');
+  process.on('SIGINT', onSigint);
+  process.on('SIGTERM', onSigterm);
+
+  try {
+    await new Promise((resolve, reject) => {
+      child.once('error', reject);
+      child.once('exit', (code, signal) => {
+        if (typeof code === 'number') process.exitCode = code;
+        else if (signal && signal !== 'SIGINT') process.exitCode = 1;
+        resolve();
+      });
     });
-  });
+  } finally {
+    process.off('SIGINT', onSigint);
+    process.off('SIGTERM', onSigterm);
+  }
 }
 
 main().catch(error => {

@@ -98,7 +98,7 @@ function getLocalIPv4Addresses() {
   for (const [name, entries] of Object.entries(networkInterfaces())) {
     for (const entry of entries || []) {
       const isV4 = entry.family === 'IPv4' || entry.family === 4;
-      if (!isV4 || entry.internal || seen.has(entry.address)) continue;
+      if (!isV4 || entry.internal || entry.address.startsWith('169.254.') || seen.has(entry.address)) continue;
       seen.add(entry.address);
       addresses.push({ address: entry.address, name, private: isPrivateIPv4(entry.address) });
     }
