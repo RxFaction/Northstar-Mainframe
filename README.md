@@ -12,7 +12,7 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 
 ![Northstar live desktop interface](docs/assets/screenshots/desktop-live.png)
 
-## v1.0 Beta Highlights
+## v1.1 Beta Highlights
 
 - **Refined UI & branding:** New zero-asset inline SVG Dark Glass Emblem logo, bold topbar wordmark, settings gear/panel anchored inside the stream window, hidden idle `LIVE` badge, and clear empty-state messages.
 - **Viewer playback controls:** Frosted-glass control bar (Mute, Volume slider, Picture-in-Picture, Fullscreen with iOS fallback) plus a centered `Click to play` overlay when browsers block autoplay.
