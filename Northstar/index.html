@@ -25,12 +25,13 @@
     /* Topbar */
     .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15));backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
     .brand{display:flex;align-items:center;gap:12px}
-    .brand-logo{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 24px rgba(139,92,246,.35)}
+    .brand-logo{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:transparent;box-shadow:0 4px 18px rgba(139,92,246,.22),0 2px 12px rgba(34,211,238,.14)}
+    .brand-logo svg{display:block;width:32px;height:32px}
     .brand h1{
       margin:0;
-      font-size:18px;
-      letter-spacing:.4px;
-      font-weight:700;
+      font-size:19px;
+      letter-spacing:-0.3px;
+      font-weight:800;
       position:relative;
       color:var(--text);
     }
@@ -76,10 +77,23 @@
     .live-badge{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);border-radius:999px;backdrop-filter:blur(6px)}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 3px rgba(239,68,68,.25)}
 
+    .stage-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);font-size:14px;pointer-events:none;z-index:1}
+    .play-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 28px var(--shadow)}
+    .play-fallback:hover{background:rgba(0,0,0,.85)}
+    .play-fallback svg{width:16px;height:16px;fill:#fff}
+    .viewer-controls{position:absolute;bottom:18px;left:18px;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+    .ctrl-btn{width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .15s ease,background .15s ease}
+    .ctrl-btn:hover{opacity:1;background:rgba(255,255,255,.12)}
+    .ctrl-btn svg{width:17px;height:17px;fill:currentColor}
+    .volume-slider{width:76px;accent-color:var(--accent-2);cursor:pointer;margin:0 4px 0 0}
+    @media (max-width:520px){
+      .volume-slider{display:none}
+    }
+
     .overlay{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px}
     .meta{display:flex;gap:10px;align-items:center;padding:12px;background:var(--panel);border-radius:var(--radius);border:1px solid rgba(255,255,255,.06);box-shadow:0 10px 26px var(--shadow)}
     .meta .title{font-weight:700}
-    .settings-wrapper{position:absolute;bottom:18px;right:18px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+    .settings-wrapper{position:absolute;bottom:18px;right:18px;z-index:2;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
     .icon-btn{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
     .icon-btn svg{width:18px;height:18px;fill:#fff;opacity:.8;transition:opacity .2s ease}
     .icon-btn:hover svg{opacity:1}
@@ -96,7 +110,7 @@
     .chat input[type="text"]{flex:1;background:#0c0f19;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px 12px;border-radius:10px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
     .chat button[type="submit"]{padding:10px 14px}
 
-    .hidden{display:none !important}
+    [hidden],.hidden{display:none !important}
     .notice{
       margin:12px 20px 0;
       padding:10px 14px;
@@ -106,6 +120,11 @@
       color:#fca5a5;
       font-size:14px;
       line-height:1.4;
+    }
+    .notice.warn{
+      background:rgba(245,158,11,.14);
+      border-color:rgba(245,158,11,.35);
+      color:#fcd34d;
     }
 
     @media (max-width:980px){ 
@@ -146,12 +165,73 @@
   <nav class="topbar">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M12 2l2.4 5.8L21 9.1l-4.6 4 1.2 6.1L12 16.9 6.4 19.2 7.6 13 3 9.1l6.6-1.3L12 2z" fill="white"/>
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="nsRim" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="50%" stop-color="#60a5fa"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+            <radialGradient id="nsHalo" cx="50%" cy="50%" r="42%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#171923" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="nsTopL" x1="32" y1="10" x2="26" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#c4b5fd"/>
+            </linearGradient>
+            <linearGradient id="nsTopR" x1="32" y1="10" x2="38" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#a5b4fc"/>
+            </linearGradient>
+            <linearGradient id="nsLeftT" x1="10" y1="32" x2="32" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+            <linearGradient id="nsLeftB" x1="10" y1="32" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+            <linearGradient id="nsRightT" x1="54" y1="32" x2="32" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="nsRightB" x1="54" y1="32" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#67e8f9"/>
+            </linearGradient>
+            <linearGradient id="nsBotL" x1="32" y1="54" x2="26" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#a5f3fc"/>
+            </linearGradient>
+            <linearGradient id="nsBotR" x1="32" y1="54" x2="38" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#67e8f9"/>
+            </linearGradient>
+            <radialGradient id="nsCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="45%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#171923" stroke="url(#nsRim)" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="url(#nsHalo)"/>
+          <!-- 8 crystal facets -->
+          <polygon points="32,10 26,26 32,32" fill="url(#nsTopL)"/>
+          <polygon points="32,10 38,26 32,32" fill="url(#nsTopR)"/>
+          <polygon points="10,32 26,26 32,32" fill="url(#nsLeftT)"/>
+          <polygon points="10,32 26,38 32,32" fill="url(#nsLeftB)"/>
+          <polygon points="54,32 38,26 32,32" fill="url(#nsRightT)"/>
+          <polygon points="54,32 38,38 32,32" fill="url(#nsRightB)"/>
+          <polygon points="32,54 26,38 32,32" fill="url(#nsBotL)"/>
+          <polygon points="32,54 38,38 32,32" fill="url(#nsBotR)"/>
+          <!-- Center light flare -->
+          <circle cx="32" cy="32" r="9" fill="url(#nsCore)"/>
+          <path d="M32 22 L33.4 30.6 L42 32 L33.4 33.4 L32 42 L30.6 33.4 L22 32 L30.6 30.6 Z" fill="#ffffff" fill-opacity="0.92"/>
         </svg>
       </div>
       <h1>Northstar</h1>
-      <span class="pill">P2P Streaming</span>
     </div>
     <div class="top-actions">
       <button class="btn ghost" onclick="startViewer()">Join as Viewer</button>
@@ -162,13 +242,21 @@
   <div class="notice hidden" id="secureWarning">
     Screen sharing requires serving Northstar over <strong>https://</strong>. Enable HTTPS on the host or access it via localhost to share your screen.
   </div>
+  <div class="notice warn hidden" id="signalStatus" role="status" aria-live="polite"></div>
 
   <!-- Main layout: stream stage + settings on the left, chat on the right -->
   <main class="layout">
     <section class="stage" aria-label="Stream stage">
-      <div class="video-shell">
+      <div class="video-shell" id="videoShell">
         <video id="localVideo" autoplay muted playsinline></video>
         <video id="remoteVideo" autoplay playsinline></video>
+
+        <div class="stage-placeholder" id="stagePlaceholder">No stream active: click Go Live or Join as Viewer</div>
+
+        <button class="play-fallback" id="playFallbackBtn" type="button" hidden aria-label="Click to play stream">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          <span>Click to play</span>
+        </button>
 
         <div class="live-badge" id="liveBadge" hidden>
           <span class="dot"></span>
@@ -176,40 +264,54 @@
           <span class="pill" id="viewerCount">0 viewers</span>
         </div>
 
-      </div>
-      <!-- Collapsible settings gear + panel for advanced stream controls -->
-      <div class="settings-wrapper">
-        <button id="settingsToggle" class="btn icon-btn" type="button" aria-label="Open stream settings" aria-expanded="false" aria-controls="streamSettings">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.4.11-.6l-1.92-3.32c-.12-.21-.38-.3-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.486.486 0 0 0 14.39 2h-3.78c-.24 0-.45.17-.48.4l-.36 2.54c-.59.22-1.14.52-1.63.94l-2.39-.96a.485.485 0 0 0-.6.22L3.23 8.46a.5.5 0 0 0 .11.6l2.03 1.58c-.04.31-.07.64-.07.96 0 .32.03.63.07.94l-2.03 1.58a.5.5 0 0 0-.11.6l1.92 3.32c.12.21.38.3.6.22l2.39-.96c.49.41 1.04.75 1.63.94l.36 2.54c.03.23.24.4.48.4h3.78c.24 0 .45-.17.48-.4l.36-2.54c.59-.22 1.14-.53 1.63-.94l2.39.96c.22.09.48-.01.6-.22l1.92-3.32a.5.5 0 0 0-.11-.6l-2.03-1.58ZM12 15.5c-1.93 0-3.5-1.57-3.5-3.5S10.07 8.5 12 8.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5Z"/>
-          </svg>
-        </button>
-        <div class="settings-panel hidden" id="streamSettings" role="group" aria-label="Stream settings" tabindex="-1">
-          <div class="settings-row">
-            <label for="qualityProfile">Quality preset
-              <select id="qualityProfile" title="Streaming Quality">
-                <option value="1080p60">1080p 60fps</option>
-                <option value="720p60" selected>720p 60fps (Default)</option>
-                <option value="720p30">720p 30fps</option>
-              </select>
-            </label>
-          </div>
-          <div class="settings-row">
-            <label for="codecProfile">Codec preference
-              <select id="codecProfile" title="Codec Preference">
-                <option value="auto" selected>Auto Codec</option>
-                <option value="vp9">Prefer VP9</option>
-                <option value="h264">Prefer H.264</option>
-              </select>
-            </label>
-          </div>
-          <div class="settings-row">
-            <label for="contentHint">Content hint
-              <select id="contentHint" title="Quality Hint">
-                <option value="motion">Smoother Motion</option>
-                <option value="detail" selected>Sharper Text</option>
-              </select>
-            </label>
+        <div class="viewer-controls" id="viewerControls" role="group" aria-label="Playback controls" hidden>
+          <button class="ctrl-btn" id="muteBtn" type="button" aria-label="Mute stream" aria-pressed="false" title="Mute / Unmute">
+            <svg id="muteIconOn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg id="muteIconOff" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" title="Volume" />
+          <button class="ctrl-btn" id="pipBtn" type="button" aria-label="Picture in Picture" title="Picture in Picture" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="fullscreenBtn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible settings gear + panel for advanced stream controls -->
+        <div class="settings-wrapper">
+          <button id="settingsToggle" class="btn icon-btn" type="button" aria-label="Open stream settings" aria-expanded="false" aria-controls="streamSettings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.4.11-.6l-1.92-3.32c-.12-.21-.38-.3-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.486.486 0 0 0 14.39 2h-3.78c-.24 0-.45.17-.48.4l-.36 2.54c-.59.22-1.14.52-1.63.94l-2.39-.96a.485.485 0 0 0-.6.22L3.23 8.46a.5.5 0 0 0 .11.6l2.03 1.58c-.04.31-.07.64-.07.96 0 .32.03.63.07.94l-2.03 1.58a.5.5 0 0 0-.11.6l1.92 3.32c.12.21.38.3.6.22l2.39-.96c.49.41 1.04.75 1.63.94l.36 2.54c.03.23.24.4.48.4h3.78c.24 0 .45-.17.48-.4l.36-2.54c.59-.22 1.14-.53 1.63-.94l2.39.96c.22.09.48-.01.6-.22l1.92-3.32a.5.5 0 0 0-.11-.6l-2.03-1.58ZM12 15.5c-1.93 0-3.5-1.57-3.5-3.5S10.07 8.5 12 8.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5Z"/>
+            </svg>
+          </button>
+          <div class="settings-panel hidden" id="streamSettings" role="group" aria-label="Stream settings" tabindex="-1">
+            <div class="settings-row">
+              <label for="qualityProfile">Quality preset
+                <select id="qualityProfile" title="Streaming Quality">
+                  <option value="1080p60">1080p 60fps</option>
+                  <option value="720p60" selected>720p 60fps (Default)</option>
+                  <option value="720p30">720p 30fps</option>
+                </select>
+              </label>
+            </div>
+            <div class="settings-row">
+              <label for="codecProfile">Codec preference
+                <select id="codecProfile" title="Codec Preference">
+                  <option value="auto" selected>Auto Codec</option>
+                  <option value="vp9">Prefer VP9</option>
+                  <option value="h264">Prefer H.264</option>
+                </select>
+              </label>
+            </div>
+            <div class="settings-row">
+              <label for="contentHint">Content hint
+                <select id="contentHint" title="Quality Hint">
+                  <option value="motion">Smoother Motion</option>
+                  <option value="detail" selected>Sharper Text</option>
+                </select>
+              </label>
+            </div>
           </div>
         </div>
       </div>
@@ -246,8 +348,18 @@
      */
 
     // DOM references and UI state
+    const videoShell = document.getElementById('videoShell');
     const localEl  = document.getElementById('localVideo');
     const remoteEl = document.getElementById('remoteVideo');
+    const stagePlaceholder = document.getElementById('stagePlaceholder');
+    const playFallbackBtn = document.getElementById('playFallbackBtn');
+    const viewerControls = document.getElementById('viewerControls');
+    const muteBtn = document.getElementById('muteBtn');
+    const muteIconOn = document.getElementById('muteIconOn');
+    const muteIconOff = document.getElementById('muteIconOff');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const pipBtn = document.getElementById('pipBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
     const liveBadge = document.getElementById('liveBadge');
     const viewerCountEl = document.getElementById('viewerCount');
     const contentHintSelect = document.getElementById('contentHint');
@@ -260,6 +372,7 @@
     const chatInput = document.getElementById('chatInput');
     const chatMessages = document.getElementById('chatMessages');
     const secureWarning = document.getElementById('secureWarning');
+    const signalStatus = document.getElementById('signalStatus');
     const footerNote = document.querySelector('.footer-note');
     const chatPanel = document.querySelector('.chat');
 
@@ -334,9 +447,19 @@
     remoteEl.classList.add('hidden');
 
     const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const socket = new WebSocket(`${wsProtocol}://${window.location.host}`);
+    const wsUrl = `${wsProtocol}://${window.location.host}`;
+    const WS_RECONNECT_BASE_MS = 1_000;
+    const WS_RECONNECT_MAX_MS = 15_000;
+    const MAX_CHAT_LENGTH = 1_000;
+    let socket = null;
+    let wsReconnectAttempts = 0;
+    let wsReconnectTimer = null;
+    let stickySignalNotice = null;
     const ICE_DISCONNECT_GRACE_MS = 8_000;
     const ICE_RESTART_RETRY_MS = 15_000;
+    const ICE_RETRY_BACKOFF_MS = [500, 2_000, 5_000, 10_000, 15_000];
+    const MAX_ICE_RESTART_ATTEMPTS = ICE_RETRY_BACKOFF_MS.length;
+    const DEFAULT_ICE_SERVERS = [{ urls: ['stun:stun.l.google.com:19302'] }];
     const QUALITY_ADAPTATION_INTERVAL_MS = 3_000;
     const QUALITY_ADAPTATION_HEADROOM = 0.85;
     const MAX_PENDING_ICE_CANDIDATES = 128;
@@ -377,6 +500,8 @@
     let viewerRecoveryTimer = null;
     let localStream;
     let micStream;
+    let mixedAudioContext = null;
+    let mixedAudioStream = null;
     let role = null;
     let lifecycleState = LIFECYCLE_STATES.IDLE;
     let requestedLifecycleMode = LIFECYCLE_MODES.IDLE;
@@ -385,13 +510,112 @@
     let activeCaptureGeneration = 0;
     let clientId = null;
     let streamerId = null;
+    let streamerActive = false;
     let requestedViewerConnectionId = null;
     let negotiationCounter = 0;
     let connectionCounter = 0;
-    let screenShareAlertShown = false;
     let currentQualityProfile = QUALITY_PROFILES[qualitySelect?.value] || QUALITY_PROFILES['720p60'];
     let currentCodecPreference = codecSelect?.value || 'auto';
     bodyEl.dataset.lifecycleState = lifecycleState;
+
+    function updateStagePlaceholder(){
+      if (!stagePlaceholder) return;
+      const hasLocal = Boolean(localEl?.srcObject) && !localEl.classList.contains('hidden');
+      const hasRemote = Boolean(remoteEl?.srcObject) && !remoteEl.classList.contains('hidden');
+      if (hasLocal || hasRemote) {
+        stagePlaceholder.hidden = true;
+        return;
+      }
+      if (lifecycleState === LIFECYCLE_STATES.VIEWING) {
+        stagePlaceholder.textContent = 'Waiting for streamer to go live…';
+      } else if (lifecycleState === LIFECYCLE_STATES.CAPTURING) {
+        stagePlaceholder.textContent = 'Starting screen capture…';
+      } else {
+        stagePlaceholder.textContent = 'No stream active: click Go Live or Join as Viewer';
+      }
+      stagePlaceholder.hidden = false;
+    }
+
+    function updateViewerControlsVisibility(){
+      const show = role === 'viewer' && Boolean(remoteEl?.srcObject) && !remoteEl.classList.contains('hidden');
+      if (viewerControls) viewerControls.hidden = !show;
+      if (pipBtn) {
+        pipBtn.hidden = !show || !document.pictureInPictureEnabled;
+      }
+    }
+
+    function syncMuteUi(){
+      const isMuted = Boolean(remoteEl?.muted || remoteEl?.volume === 0);
+      if (muteIconOn) muteIconOn.hidden = isMuted;
+      if (muteIconOff) muteIconOff.hidden = !isMuted;
+      muteBtn?.setAttribute('aria-pressed', String(isMuted));
+      muteBtn?.setAttribute('aria-label', isMuted ? 'Unmute stream' : 'Mute stream');
+    }
+
+    playFallbackBtn?.addEventListener('click', ()=>{
+      const playPromise = remoteEl?.play?.();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(()=>{
+          if (playFallbackBtn) playFallbackBtn.hidden = true;
+        }).catch(err => {
+          console.warn('Manual playback attempt failed', err);
+        });
+      } else if (playFallbackBtn) {
+        playFallbackBtn.hidden = true;
+      }
+    });
+
+    muteBtn?.addEventListener('click', ()=>{
+      if (!remoteEl) return;
+      if (remoteEl.muted || remoteEl.volume === 0) {
+        remoteEl.muted = false;
+        if (remoteEl.volume === 0) remoteEl.volume = 1;
+        if (volumeSlider) volumeSlider.value = String(remoteEl.volume);
+      } else {
+        remoteEl.muted = true;
+      }
+      syncMuteUi();
+    });
+
+    volumeSlider?.addEventListener('input', ()=>{
+      if (!remoteEl) return;
+      const vol = Number(volumeSlider.value);
+      if (!Number.isFinite(vol)) return;
+      remoteEl.volume = Math.max(0, Math.min(1, vol));
+      remoteEl.muted = remoteEl.volume === 0;
+      syncMuteUi();
+    });
+
+    pipBtn?.addEventListener('click', async ()=>{
+      if (!remoteEl || !document.pictureInPictureEnabled) return;
+      try {
+        if (document.pictureInPictureElement === remoteEl) {
+          await document.exitPictureInPicture();
+        } else if (typeof remoteEl.requestPictureInPicture === 'function') {
+          await remoteEl.requestPictureInPicture();
+        }
+      } catch (err) {
+        console.warn('Picture-in-Picture toggle failed', err);
+      }
+    });
+
+    fullscreenBtn?.addEventListener('click', async ()=>{
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else if (videoShell && typeof videoShell.requestFullscreen === 'function') {
+          await videoShell.requestFullscreen();
+        } else if (remoteEl && typeof remoteEl.webkitEnterFullscreen === 'function') {
+          remoteEl.webkitEnterFullscreen();
+        }
+      } catch (err) {
+        console.warn('Fullscreen toggle failed', err);
+      }
+    });
+
+    updateStagePlaceholder();
+    updateViewerControlsVisibility();
+    syncMuteUi();
 
     function renderViewerCount(total){
       if (!viewerCountEl) return;
@@ -399,10 +623,36 @@
       viewerCountEl.textContent = count === 1 ? '1 viewer' : `${count} viewers`;
     }
 
-    function sendRoleState(){
-      if (socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: 'role', role: role || 'unknown' }));
+    function setSignalStatus(message, { sticky = false } = {}){
+      if (sticky) stickySignalNotice = message || null;
+      if (!signalStatus) return;
+      if (!message) {
+        if (stickySignalNotice) {
+          signalStatus.textContent = stickySignalNotice;
+          signalStatus.classList.remove('hidden');
+        } else {
+          signalStatus.textContent = '';
+          signalStatus.classList.add('hidden');
+        }
+        return;
       }
+      signalStatus.textContent = message;
+      signalStatus.classList.remove('hidden');
+    }
+
+    function safeSend(payload){
+      if (!socket || socket.readyState !== WebSocket.OPEN) return false;
+      try {
+        socket.send(typeof payload === 'string' ? payload : JSON.stringify(payload));
+        return true;
+      } catch (error) {
+        console.warn('WebSocket send failed', error);
+        return false;
+      }
+    }
+
+    function sendRoleState(){
+      safeSend({ type: 'role', role: role || 'unknown' });
     }
 
     // Let the streamer adjust resolution/bitrate while live
@@ -413,10 +663,10 @@
       if (!vTrack) return;
       await applyQualityConstraints(vTrack, currentQualityProfile);
       if (role === 'streamer') {
-        for (const pc of peerConnections.values()) {
+        await Promise.allSettled([...peerConnections.values()].map(pc => {
           resetSenderAdaptation(pc, currentQualityProfile);
-          await tuneSenderParams(pc, currentQualityProfile, vTrack);
-        }
+          return tuneSenderParams(pc, currentQualityProfile, vTrack);
+        }));
       }
     });
 
@@ -447,12 +697,64 @@
     });
 
 
-    // WebSocket lifecycle and signaling protocol dispatch
-    socket.addEventListener('open', () => {
-      console.log('WebSocket connected');
-      sendRoleState();
-    });
-    socket.addEventListener('message', onSocketMessage);
+    // WebSocket lifecycle with automatic reconnection and signaling dispatch
+    function scheduleSignalingReconnect(){
+      if (wsReconnectTimer) return;
+      const delay = Math.min(
+        WS_RECONNECT_MAX_MS,
+        WS_RECONNECT_BASE_MS * (2 ** Math.min(wsReconnectAttempts, 4))
+      );
+      wsReconnectAttempts += 1;
+      wsReconnectTimer = setTimeout(()=>{
+        wsReconnectTimer = null;
+        connectSignaling();
+      }, delay);
+    }
+
+    function connectSignaling(){
+      if (wsReconnectTimer) {
+        clearTimeout(wsReconnectTimer);
+        wsReconnectTimer = null;
+      }
+      let nextSocket;
+      try {
+        nextSocket = new WebSocket(wsUrl);
+      } catch (error) {
+        console.warn('Failed to open signaling WebSocket', error);
+        setSignalStatus('Signaling disconnected. Reconnecting…');
+        scheduleSignalingReconnect();
+        return;
+      }
+      socket = nextSocket;
+      nextSocket.addEventListener('open', () => {
+        if (socket !== nextSocket) return;
+        const wasReconnect = wsReconnectAttempts > 0;
+        wsReconnectAttempts = 0;
+        setSignalStatus('');
+        console.log('WebSocket connected');
+        sendRoleState();
+        if (
+          wasReconnect
+          && role === 'viewer'
+          && (!peerConnection || !['connected', 'completed'].includes(peerConnection.iceConnectionState))
+        ) {
+          requestedViewerConnectionId = null;
+          requestOfferFromStreamer();
+        }
+      });
+      nextSocket.addEventListener('message', onSocketMessage);
+      nextSocket.addEventListener('error', () => {
+        if (socket !== nextSocket) return;
+        console.warn('WebSocket error encountered');
+      });
+      nextSocket.addEventListener('close', () => {
+        if (socket !== nextSocket) return;
+        streamerActive = false;
+        setSignalStatus('Signaling disconnected. Reconnecting…');
+        scheduleSignalingReconnect();
+      });
+    }
+    connectSignaling();
 
     /*
      * The server owns client IDs and stamps `from`/`to`; the browser owns SDP,
@@ -460,10 +762,22 @@
      * discard signaling that does not belong to the current role or peer.
      */
     async function onSocketMessage(event){
-      let raw = event.data; if(raw instanceof Blob) raw = await raw.text();
-      const data = JSON.parse(raw);
+      let raw = event.data;
+      if (raw instanceof Blob) raw = await raw.text();
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        console.warn('Dropped malformed signaling message');
+        return;
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data) || typeof data.type !== 'string') {
+        console.warn('Dropped invalid signaling message');
+        return;
+      }
       if (data.type === 'hello') {
         clientId = data.id || clientId;
+        streamerActive = data.streamerActive === true;
         return;
       }
       if (data.type === 'viewerCount') {
@@ -472,11 +786,24 @@
       }
       if (data.type === 'streamer-ready') {
         if (data.id) streamerId = data.id;
+        streamerActive = true;
         if (role === 'viewer') requestOfferFromStreamer();
         return;
       }
       if (data.type === 'streamer-left') {
+        streamerActive = false;
+        setSignalStatus('', { sticky: true });
         if (role === 'viewer') cleanupViewerConnection();
+        return;
+      }
+      if (data.type === 'streamer-busy') {
+        streamerActive = true;
+        if (role === 'streamer' || lifecycleState === LIFECYCLE_STATES.PUBLISHING || lifecycleState === LIFECYCLE_STATES.CAPTURING) {
+          setSignalStatus('Another streamer is already live. Try again once they stop.', { sticky: true });
+          void stopAll();
+        } else {
+          setSignalStatus('Another streamer is already live. Try again once they stop.');
+        }
         return;
       }
       if (data.type === 'peer-left') {
@@ -496,6 +823,10 @@
       if (data.type === 'offer') {
         if (role !== 'viewer') return;
         if (data.to && clientId && data.to !== clientId) return;
+        if (!data.offer || typeof data.offer !== 'object' || typeof data.offer.sdp !== 'string') {
+          console.warn('Ignoring malformed offer payload');
+          return;
+        }
         streamerId = data.from || streamerId;
         await queueViewerOffer(data.offer, {
           iceRestart: data.iceRestart === true,
@@ -508,6 +839,10 @@
         if (role !== 'streamer') return;
         const viewerId = data.from || data.viewerId;
         if (!viewerId) return;
+        if (!data.answer || typeof data.answer !== 'object' || typeof data.answer.sdp !== 'string') {
+          console.warn(`Ignoring malformed answer payload for viewer ${viewerId}`);
+          return;
+        }
         const pc = peerConnections.get(viewerId);
         if (!pc) return;
         const connectionId = normalizeConnectionId(
@@ -544,12 +879,17 @@
             negotiationId,
             connectionId
           );
+          if (peerConnections.get(viewerId) !== pc || pc.signalingState === 'closed') return;
           pc.northstarNegotiationInProgress = false;
           pc.northstarNegotiationKind = null;
           if (pendingStreamerIceRestarts.delete(viewerId)) {
             await restartStreamerIce(viewerId, pc);
           }
         } catch (err) {
+          if (peerConnections.get(viewerId) === pc && pc.signalingState !== 'closed') {
+            pc.northstarNegotiationInProgress = false;
+            pc.northstarNegotiationKind = null;
+          }
           console.warn('Failed to apply remote answer', err);
         }
         return;
@@ -614,25 +954,35 @@
           return;
         }
       }
-      if (data.type === 'chat') { appendMessage(data.message); }
+      if (data.type === 'chat') {
+        if (typeof data.message === 'string') appendMessage(data.message);
+      }
+    }
+
+    function nextIceRetryDelay(pc){
+      const attempt = pc.northstarIceRestartAttempts || 0;
+      if (attempt >= MAX_ICE_RESTART_ATTEMPTS) return null;
+      pc.northstarIceRestartAttempts = attempt + 1;
+      return ICE_RETRY_BACKOFF_MS[Math.min(attempt, ICE_RETRY_BACKOFF_MS.length - 1)];
     }
 
     // Viewer peer: receives tracks and answers offers from the active streamer.
     function createViewerPeerConnection(targetId, connectionId){
       const pc = new RTCPeerConnection({
-        iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }]
+        iceServers: DEFAULT_ICE_SERVERS
       });
       pc.northstarConnectionId = normalizeConnectionId(connectionId);
+      pc.northstarIceRestartAttempts = 0;
       pc.onicecandidate = (event)=>{
         if(event.candidate && targetId){
-          socket.send(JSON.stringify({
+          safeSend({
             type:'candidate',
             candidate:event.candidate,
             negotiationId: pc.northstarNegotiationId,
             connectionId: pc.northstarConnectionId,
             to: targetId,
             from: clientId
-          }));
+          });
         }
       };
       pc.ontrack = (event)=>{
@@ -647,19 +997,35 @@
         remoteEl.classList.remove('hidden');
         localEl.classList.add('hidden');
         liveBadge.hidden = (role !== 'viewer');
+        updateStagePlaceholder();
+        updateViewerControlsVisibility();
         const playPromise = remoteEl.play?.();
         if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.catch(()=>{});
+          playPromise
+            .then(()=>{
+              if (playFallbackBtn) playFallbackBtn.hidden = true;
+            })
+            .catch(()=>{
+              if (playFallbackBtn && role === 'viewer') playFallbackBtn.hidden = false;
+            });
         }
       };
       pc.oniceconnectionstatechange = ()=>{
         const state = pc.iceConnectionState;
         if (state === 'connected' || state === 'completed') {
+          pc.northstarIceRestartAttempts = 0;
           clearViewerRecovery();
+          setSignalStatus('');
         } else if (state === 'disconnected') {
           scheduleViewerRecovery(pc, ICE_DISCONNECT_GRACE_MS);
         } else if (state === 'failed') {
-          scheduleViewerRecovery(pc, 0);
+          const retryDelay = nextIceRetryDelay(pc);
+          if (retryDelay === null) {
+            clearViewerRecovery();
+            setSignalStatus('Video connection failed. Check your network or firewall (TURN may be required over WAN).');
+          } else {
+            scheduleViewerRecovery(pc, retryDelay);
+          }
         } else if (state === 'closed' && peerConnection === pc) {
           clearViewerRecovery();
         }
@@ -671,24 +1037,26 @@
     // Streamer peer: sends the capture to exactly one viewer.
     function createStreamerPeerConnection(viewerId, connectionId){
       const pc = new RTCPeerConnection({
-        iceServers: [{ urls: ['stun:stun.l.google.com:19302'] }]
+        iceServers: DEFAULT_ICE_SERVERS
       });
       pc.northstarConnectionId = normalizeConnectionId(connectionId);
+      pc.northstarIceRestartAttempts = 0;
       pc.onicecandidate = (event)=>{
         if(event.candidate && viewerId){
-          socket.send(JSON.stringify({
+          safeSend({
             type:'candidate',
             candidate:event.candidate,
             negotiationId: pc.northstarNegotiationId,
             connectionId: pc.northstarConnectionId,
             to: viewerId,
             from: clientId
-          }));
+          });
         }
       };
       pc.oniceconnectionstatechange = ()=>{
         const state = pc.iceConnectionState;
         if (state === 'connected' || state === 'completed') {
+          pc.northstarIceRestartAttempts = 0;
           clearStreamerRecovery(viewerId);
           startAdaptiveQuality(viewerId, pc);
         } else if (state === 'disconnected') {
@@ -696,7 +1064,13 @@
           scheduleStreamerRecovery(viewerId, pc, ICE_DISCONNECT_GRACE_MS);
         } else if (state === 'failed') {
           stopAdaptiveQuality(viewerId, pc);
-          scheduleStreamerRecovery(viewerId, pc, 0);
+          const retryDelay = nextIceRetryDelay(pc);
+          if (retryDelay === null) {
+            clearStreamerRecovery(viewerId);
+            console.warn(`Viewer ${viewerId} exceeded max ICE restart attempts`);
+          } else {
+            scheduleStreamerRecovery(viewerId, pc, retryDelay);
+          }
         } else if (state === 'closed') {
           closeStreamerPeer(viewerId, pc);
         }
@@ -718,6 +1092,7 @@
         state = {
           activeNegotiationId: LEGACY_NEGOTIATION_ID,
           activeConnectionId: LEGACY_CONNECTION_ID,
+          retiredNegotiationIds: new Set(),
           awaitingRemoteDescription: false,
           draining: false,
           queue: []
@@ -725,6 +1100,26 @@
         candidateStates.set(pc, state);
       }
       return state;
+    }
+
+    function retireNegotiationId(state, negotiationId){
+      if (!negotiationId || negotiationId === LEGACY_NEGOTIATION_ID) return;
+      state.retiredNegotiationIds.add(negotiationId);
+      if (state.retiredNegotiationIds.size > 32) {
+        state.retiredNegotiationIds.delete(state.retiredNegotiationIds.values().next().value);
+      }
+    }
+
+    function pruneStaleCandidates(state){
+      state.queue = state.queue.filter(candidateRecord => {
+        if (state.retiredNegotiationIds.has(candidateRecord.negotiationId)) return false;
+        if (
+          state.activeConnectionId !== LEGACY_CONNECTION_ID
+          && candidateRecord.connectionId !== LEGACY_CONNECTION_ID
+          && candidateRecord.connectionId !== state.activeConnectionId
+        ) return false;
+        return true;
+      });
     }
 
     function normalizeNegotiationId(negotiationId){
@@ -768,8 +1163,8 @@
 
     function appendCandidate(queue, candidateRecord, label){
       if (queue.length >= MAX_PENDING_ICE_CANDIDATES) {
-        console.warn(`Dropping excess ICE candidate from ${label}`);
-        return false;
+        console.warn(`Evicting oldest ICE candidate from ${label} to accept newer candidate`);
+        queue.shift();
       }
       queue.push(candidateRecord);
       return true;
@@ -859,6 +1254,17 @@
       }
 
       const state = getCandidateState(pc);
+      if (state.retiredNegotiationIds.has(candidateRecord.negotiationId)) {
+        return;
+      }
+      if (
+        state.activeConnectionId !== LEGACY_CONNECTION_ID
+        && candidateRecord.connectionId !== LEGACY_CONNECTION_ID
+        && candidateRecord.connectionId !== state.activeConnectionId
+      ) {
+        return;
+      }
+      pruneStaleCandidates(state);
       if (!appendCandidate(state.queue, candidateRecord, label)) return;
       await drainRemoteCandidates(pc, label);
     }
@@ -907,8 +1313,17 @@
       connectionId
     ){
       const state = getCandidateState(pc);
-      state.activeNegotiationId = normalizeNegotiationId(negotiationId);
-      state.activeConnectionId = normalizeConnectionId(connectionId);
+      const nextNegotiationId = normalizeNegotiationId(negotiationId);
+      const nextConnectionId = normalizeConnectionId(connectionId);
+      if (
+        state.activeNegotiationId !== LEGACY_NEGOTIATION_ID
+        && state.activeNegotiationId !== nextNegotiationId
+      ) {
+        retireNegotiationId(state, state.activeNegotiationId);
+      }
+      state.activeNegotiationId = nextNegotiationId;
+      state.activeConnectionId = nextConnectionId;
+      pruneStaleCandidates(state);
       state.awaitingRemoteDescription = true;
       try {
         await pc.setRemoteDescription(description);
@@ -1029,7 +1444,7 @@
         await pc.setLocalDescription(offer);
         if (peerConnections.get(viewerId) !== pc) return;
 
-        socket.send(JSON.stringify({
+        safeSend({
           type: 'offer',
           offer: pc.localDescription || offer,
           iceRestart: true,
@@ -1037,7 +1452,7 @@
           connectionId: pc.northstarConnectionId,
           to: viewerId,
           from: clientId
-        }));
+        });
         scheduleStreamerRecovery(
           viewerId,
           pc,
@@ -1101,6 +1516,9 @@
       remoteEl.srcObject = null;
       remoteEl.classList.add('hidden');
       liveBadge.hidden = true;
+      if (playFallbackBtn) playFallbackBtn.hidden = true;
+      updateViewerControlsVisibility();
+      updateStagePlaceholder();
       streamerId = null;
     }
 
@@ -1231,7 +1649,7 @@
         from: clientId
       };
       if (streamerId) payload.to = streamerId;
-      socket.send(JSON.stringify(payload));
+      safeSend(payload);
     }
 
     /*
@@ -1260,6 +1678,7 @@
       }
       lifecycleState = nextState;
       bodyEl.dataset.lifecycleState = nextState;
+      updateStagePlaceholder();
     }
 
     function lifecycleMatchesRequestedMode(){
@@ -1298,14 +1717,23 @@
 
       const displayStream = localStream;
       const microphoneStream = micStream;
+      const activeMixedStream = mixedAudioStream;
+      const activeAudioContext = mixedAudioContext;
       localStream = null;
       micStream = null;
+      mixedAudioStream = null;
+      mixedAudioContext = null;
       localEl.srcObject = null;
-      stopMediaTracks(displayStream, microphoneStream);
+      stopMediaTracks(displayStream, microphoneStream, activeMixedStream);
+      if (activeAudioContext && typeof activeAudioContext.close === 'function') {
+        try { await activeAudioContext.close(); } catch {}
+      }
 
       localEl.classList.add('hidden');
       remoteEl.classList.add('hidden');
       liveBadge.hidden = true;
+      if (playFallbackBtn) playFallbackBtn.hidden = true;
+      updateViewerControlsVisibility();
       streamerId = null;
       setLifecycleState(LIFECYCLE_STATES.IDLE);
     }
@@ -1395,6 +1823,9 @@
 
         localStream = displayStream;
         micStream = microphoneStream;
+        const mixed = createMixedAudioStream(localStream, micStream);
+        mixedAudioContext = mixed.audioContext;
+        mixedAudioStream = mixed.stream;
         role = 'streamer';
         streamerId = null;
         setLifecycleState(LIFECYCLE_STATES.PUBLISHING);
@@ -1404,6 +1835,8 @@
         localEl.classList.remove('hidden');
         remoteEl.classList.add('hidden');
         liveBadge.hidden = false;
+        updateViewerControlsVisibility();
+        updateStagePlaceholder();
       } catch (error) {
         stopMediaTracks(displayStream, microphoneStream);
         if (activeCaptureGeneration === thisCaptureGeneration) {
@@ -1459,12 +1892,18 @@
 
     function startStreamer(){
       if (!SECURE_CONTEXT_OK) {
-        if (!screenShareAlertShown) {
-          alert('Screen sharing requires a secure context (HTTPS or localhost). Enable HTTPS on the host and reload.');
-          screenShareAlertShown = true;
-        }
+        setSignalStatus('Screen sharing requires a secure context (HTTPS or localhost). Enable HTTPS on the host and reload.');
         return Promise.resolve();
       }
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+        setSignalStatus('Screen sharing is not supported on this browser or device (for example, iOS Safari/Chrome).');
+        return Promise.resolve();
+      }
+      if (streamerActive && role !== 'streamer') {
+        setSignalStatus('Another streamer is already live. Try again once they stop.');
+        return Promise.resolve();
+      }
+      setSignalStatus('', { sticky: true });
       return requestLifecycleMode(LIFECYCLE_MODES.STREAMER);
     }
 
@@ -1589,7 +2028,7 @@
         if (peerConnections.get(viewerId) !== pc || pc.signalingState === 'closed') return;
         await pc.setLocalDescription(offer);
         if (peerConnections.get(viewerId) !== pc || pc.signalingState === 'closed') return;
-        socket.send(JSON.stringify({
+        safeSend({
           type:'offer',
           offer: pc.localDescription || offer,
           iceRestart: false,
@@ -1597,7 +2036,7 @@
           connectionId,
           to: viewerId,
           from: clientId
-        }));
+        });
       } catch (error) {
         if (peerConnections.get(viewerId) === pc) {
           closeStreamerPeer(viewerId, pc, { retireConnection: false });
@@ -1622,12 +2061,13 @@
       if (clientId) payload.viewerId = clientId;
       if (!socket) return;
       if (socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify(payload));
+        safeSend(payload);
       } else if (socket.readyState === WebSocket.CONNECTING) {
+        const activeSocket = socket;
         const once = () => {
-          if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(payload));
+          if (socket === activeSocket) safeSend(payload);
         };
-        socket.addEventListener('open', once, { once: true });
+        activeSocket.addEventListener('open', once, { once: true });
       } else if (iceRestart) {
         console.warn('Cannot request ICE restart because signaling is disconnected');
       }
@@ -1850,9 +2290,44 @@
       streamerQualityTimers.delete(viewerId);
     }
 
+    // Combine screen audio and mic commentary into a single outbound audio track when both exist.
+    function createMixedAudioStream(displayStream, microphoneStream){
+      const screenAudio = displayStream?.getAudioTracks?.()[0] || null;
+      const micAudio = microphoneStream?.getAudioTracks?.()[0] || null;
+      if (!screenAudio || !micAudio) {
+        return { audioContext: null, stream: null };
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        return { audioContext: null, stream: null };
+      }
+      let audioContext = null;
+      try {
+        audioContext = new AudioCtx({ sampleRate: 48000 });
+        if (audioContext.state === 'suspended' && typeof audioContext.resume === 'function') {
+          audioContext.resume().catch(()=>{});
+        }
+        const destination = audioContext.createMediaStreamDestination();
+        audioContext.createMediaStreamSource(new MediaStream([screenAudio])).connect(destination);
+        audioContext.createMediaStreamSource(new MediaStream([micAudio])).connect(destination);
+        return { audioContext, stream: destination.stream };
+      } catch (error) {
+        console.warn('Audio mixing unavailable; falling back to separate tracks', error);
+        if (audioContext && typeof audioContext.close === 'function') {
+          try { audioContext.close(); } catch {}
+        }
+        return { audioContext: null, stream: null };
+      }
+    }
+
     function getOutboundTracks(){
       const tracks = [];
       if (localStream) {
+        if (mixedAudioStream && mixedAudioStream.getAudioTracks().length) {
+          localStream.getVideoTracks().forEach(track => tracks.push({ track, stream: localStream }));
+          mixedAudioStream.getAudioTracks().forEach(track => tracks.push({ track, stream: localStream }));
+          return tracks;
+        }
         localStream.getTracks().forEach(track => tracks.push({ track, stream: localStream }));
       }
       if (micStream) {
@@ -1872,9 +2347,18 @@
     }
 
     function sendMessage(){
-      const message = chatInput.value.trim(); if(!message) return;
-      socket.send(JSON.stringify({ type:'chat', message }));
-      appendMessage(`You: ${message}`); chatInput.value = '';
+      const message = chatInput.value.trim();
+      if (!message) return;
+      if (message.length > MAX_CHAT_LENGTH) {
+        setSignalStatus(`Chat messages must be ${MAX_CHAT_LENGTH} characters or fewer.`);
+        return;
+      }
+      if (!safeSend({ type:'chat', message })) {
+        setSignalStatus('Unable to send chat while signaling is disconnected.');
+        return;
+      }
+      appendMessage(`You: ${message}`);
+      chatInput.value = '';
     }
 
     // Allow live switching of contentHint while streaming
@@ -1883,13 +2367,13 @@
       const vTrack = localStream.getVideoTracks()[0];
       if(vTrack && 'contentHint' in vTrack) vTrack.contentHint = contentHintSelect.value;
       if (role === 'streamer') {
-        for (const pc of peerConnections.values()) {
+        await Promise.allSettled([...peerConnections.values()].map(pc => {
           const state = senderAdaptationStates.get(pc);
           if (state) state.healthySamples = 0;
-          await tuneSenderParams(pc, currentQualityProfile, vTrack, {
+          return tuneSenderParams(pc, currentQualityProfile, vTrack, {
             maxBitrate: state?.currentBitrate || currentQualityProfile.maxBitrate
           });
-        }
+        }));
       }
     });
   </script>
