@@ -10,11 +10,7 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 
 ## Screenshots
 
-### Desktop interface (idle)
-![Northstar desktop interface](docs/assets/screenshots/desktop-idle.png)
-
-### Viewer playback controls & autoplay fallback
-![Northstar viewer playback controls](docs/assets/screenshots/desktop-viewer-controls.png)
+![Northstar live desktop interface](docs/assets/screenshots/desktop-live.png)
 
 ## v1.0 Beta Highlights
 
