@@ -270,3 +270,42 @@ test('Role allowlist, slot lock, peer-left filtering, and scoped relay (BUG-06, 
     await srv.stop();
   }
 });
+
+test('Display names attach to chat messages and sanitize control chars', async () => {
+  const srv = await startServer();
+  try {
+    const host = await connectWs(srv.port);
+    const alice = await connectWs(srv.port);
+    const bob = await connectWs(srv.port);
+    await waitFor(() => host.messages.find(m => m.type === 'hello'));
+    await waitFor(() => alice.messages.find(m => m.type === 'hello'));
+    await waitFor(() => bob.messages.find(m => m.type === 'hello'));
+
+    host.ws.send(JSON.stringify({ type: 'role', role: 'streamer' }));
+    alice.ws.send(JSON.stringify({ type: 'role', role: 'viewer', name: '  Alice\n  Lee  ' }));
+    bob.ws.send(JSON.stringify({ type: 'role', role: 'viewer' }));
+    bob.ws.send(JSON.stringify({ type: 'name', name: 'Bob_The_Viewer_With_A_Very_Long_Display_Name' }));
+    await sleep(60);
+
+    alice.ws.send(JSON.stringify({ type: 'chat', message: 'Hi from Alice' }));
+    host.ws.send(JSON.stringify({ type: 'chat', message: 'Welcome in' }));
+    bob.ws.send(JSON.stringify({ type: 'chat', message: 'Hello!' }));
+
+    const aliceChat = await waitFor(() => bob.messages.find(m => m.type === 'chat' && m.message === 'Hi from Alice'));
+    assert.equal(aliceChat.sender, 'Alice Lee');
+    assert.ok(typeof aliceChat.senderId === 'string' && aliceChat.senderId.length > 0);
+
+    const hostChat = await waitFor(() => alice.messages.find(m => m.type === 'chat' && m.message === 'Welcome in'));
+    assert.equal(hostChat.sender, 'Host');
+
+    const bobChat = await waitFor(() => alice.messages.find(m => m.type === 'chat' && m.message === 'Hello!'));
+    assert.equal(bobChat.sender.length, 24);
+    assert.equal(bobChat.sender, 'Bob_The_Viewer_With_A_Ve');
+
+    host.ws.close();
+    alice.ws.close();
+    bob.ws.close();
+  } finally {
+    await srv.stop();
+  }
+});

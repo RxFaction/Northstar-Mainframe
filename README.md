@@ -14,7 +14,8 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 
 ## v1.1 Beta Highlights
 
-- **Refined UI & branding:** New zero-asset inline SVG Dark Glass Emblem logo, bold topbar wordmark, settings gear/panel anchored inside the stream window, hidden idle `LIVE` badge, and clear empty-state messages.
+- **Refined UI & branding:** Zero-asset inline SVG Dark Glass Emblem logo (crisp crystal star without the white center flare), bold topbar wordmark, clean non-pill controls, flat unboxed chat lines with color-coded senders, settings gear/panel anchored inside the stream window, hidden idle `LIVE` badge, and clear empty-state messages.
+- **Viewer display names:** Clicking **Join as Viewer** prompts for a display name (sanitized server-side, up to 24 characters) to differentiate viewers in chat. Viewers can click their name in the chat header to update it anytime, while streamers appear with a `HOST` badge.
 - **Viewer playback controls:** Frosted-glass control bar (Mute, Volume slider, Picture-in-Picture, Fullscreen with iOS fallback) plus a centered `Click to play` overlay when browsers block autoplay.
 - **Mixed screen + mic audio:** When both system/tab audio and microphone commentary are captured, Northstar mixes them on the streamer via the Web Audio API into a single outbound track per viewer.
 - **Hardened signaling server:** Plain-object message validation, `Origin` check against cross-site WebSocket hijacking (`ALLOWED_ORIGINS` supported for reverse proxies), `64 KB` payload cap, chat length/rate limits, role allowlist, `30s` `ping`/`pong` heartbeat, and role-scoped signaling relays.
@@ -28,7 +29,7 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 - Peer-to-peer WebRTC media with no CDN or media relay.
 - Designed for small broadcasts of up to 10 concurrent viewers; actual capacity depends on host upload bandwidth, encoder performance, and viewer paths.
 - All-in-one HTTP(S) and WebSocket signaling server with in-memory static caching and graceful shutdown.
-- Real-time ephemeral chat with offline send protection and rate limiting.
+- Real-time ephemeral chat with viewer display names, color-coded senders, offline send protection, and rate limiting.
 - Selectable `1080p60`, `720p60`, and `720p30` streaming presets.
 - Codec preference toggle (`Auto`, `VP9`, or `H.264`).
 - Per-viewer ICE recovery and adaptive quality.
@@ -104,7 +105,7 @@ On Windows, substitute `npm.cmd` if PowerShell blocks `npm.ps1`. Accept the self
 
 ### Using Northstar
 
-- Click **Go Live** on the streaming device, then **Join as Viewer** on any receiving device.
+- Click **Go Live** on the streaming device, or **Join as Viewer** on any receiving device and enter a display name for chat (click your name in the chat header anytime to change it).
 - Allow the browser's screen and optional microphone capture prompts.
 - Open the gear icon in the bottom-right of the stream window to pick a quality preset (`720p60` default, `1080p60`, or `720p30`).
 - Choose **Smoother Motion** to protect frame rate or **Sharper Text** to protect resolution when bandwidth drops.
@@ -156,7 +157,7 @@ On macOS/Linux, run `npm test`. It covers HTTP allowlist rules, malformed/primit
 - Split `Northstar/index.html` into lifecycle, signaling, peer, ICE, quality, and UI ES modules and enable strict CSP headers.
 - Connection diagnostics HUD (codec, FPS, bitrate, RTT, `qualityLimitationReason`).
 - Public deployment with trusted HTTPS and enforced Secure WebSockets.
-- Persistent chat, usernames, and community features.
+- Persistent chat, authenticated accounts, and community features.
 
 ## Troubleshooting
 

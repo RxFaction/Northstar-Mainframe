@@ -22,6 +22,7 @@ const SSL_CERT_PATH = process.env.SSL_CERT || path.join(__dirname, 'certs', 'cer
 const INDEX_FILE = path.join(__dirname, '..', 'index.html');
 const MAX_WS_PAYLOAD = 64 * 1024;
 const MAX_CHAT_LENGTH = 1000;
+const MAX_DISPLAY_NAME_LENGTH = 24;
 const CHAT_RATE_WINDOW_MS = 5000;
 const CHAT_RATE_MAX_MESSAGES = 10;
 const HEARTBEAT_INTERVAL_MS = 30000;
@@ -139,6 +140,7 @@ const wss = new WebSocket.Server({
 
 // Connection registry. Client IDs are server-issued and valid for one socket lifetime.
 const clientRoles = new Map();
+const clientNames = new Map();
 const clientIds = new Map();
 const clientsById = new Map();
 const chatTimestamps = new Map();
@@ -186,6 +188,22 @@ function isChatRateLimited(ws) {
 
 function getClientId(ws) {
   return clientIds.get(ws) || null;
+}
+
+function sanitizeDisplayName(raw) {
+  if (typeof raw !== 'string') return null;
+  const cleaned = raw.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return null;
+  return cleaned.slice(0, MAX_DISPLAY_NAME_LENGTH);
+}
+
+function getDisplayNameForClient(ws) {
+  const custom = clientNames.get(ws);
+  if (custom) return custom;
+  const role = clientRoles.get(ws) || 'unknown';
+  if (role === 'streamer') return 'Host';
+  if (role === 'viewer') return 'Viewer';
+  return 'Guest';
 }
 
 // Signaling IDs are opaque browser-generated tokens; only bound their wire size here.
@@ -250,12 +268,23 @@ wss.on('connection', ws => {
       return;
     }
 
+    if (data.type === 'name') {
+      const sanitized = sanitizeDisplayName(data.name);
+      if (!sanitized) return;
+      clientNames.set(ws, sanitized);
+      return;
+    }
+
     // Role messages drive viewer counts and announce the active streamer.
     if (data.type === 'role') {
       const role = data.role;
       if (!VALID_ROLES.has(role)) {
         console.warn('[Northstar] Dropped invalid role value');
         return;
+      }
+      if (data.name !== undefined) {
+        const sanitized = sanitizeDisplayName(data.name);
+        if (sanitized) clientNames.set(ws, sanitized);
       }
       const prevRole = senderRole;
       if (role === 'streamer') {
@@ -292,7 +321,8 @@ wss.on('connection', ws => {
         console.warn(`[Northstar] Rate-limited chat message from ${senderId}`);
         return;
       }
-      const chatPayload = JSON.stringify({ type: 'chat', message: trimmed });
+      const sender = getDisplayNameForClient(ws);
+      const chatPayload = JSON.stringify({ type: 'chat', message: trimmed, sender, senderId });
       wss.clients.forEach(client => {
         if (client !== ws) safeSend(client, chatPayload);
       });
@@ -390,6 +420,7 @@ wss.on('connection', ws => {
     const id = getClientId(ws);
     const prevRole = clientRoles.get(ws) || 'unknown';
     clientRoles.delete(ws);
+    clientNames.delete(ws);
     clientIds.delete(ws);
     chatTimestamps.delete(ws);
     if (id) {

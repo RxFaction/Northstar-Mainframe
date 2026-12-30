@@ -28,6 +28,8 @@ function createHarness({ withAudioContext = true, withDisplayMedia = true, rejec
       srcObject: null,
       textContent: '',
       dataset: {},
+      style: {},
+      className: '',
       scrollTop: 0,
       scrollHeight: 0,
       parentElement: null,
@@ -59,7 +61,8 @@ function createHarness({ withAudioContext = true, withDisplayMedia = true, rejec
     'viewerControls', 'muteBtn', 'muteIconOn', 'muteIconOff', 'volumeSlider', 'pipBtn',
     'fullscreenBtn', 'liveBadge', 'viewerCount', 'contentHint', 'settingsToggle',
     'streamSettings', 'codecProfile', 'qualityProfile', 'chatForm', 'chatInput',
-    'chatMessages', 'secureWarning', 'signalStatus'
+    'chatMessages', 'chatIdentity', 'nameModal', 'nameForm', 'viewerNameInput',
+    'viewerNameError', 'nameCancelBtn', 'secureWarning', 'signalStatus'
   ]) {
     elements.set(id, makeEl(id));
   }
@@ -347,4 +350,46 @@ test('Viewer playback UX: placeholder, autoplay fallback, mute, and volume', asy
   h.elements.get('volumeSlider').dispatch('input');
   assert.equal(h.elements.get('remoteVideo').volume, 0.4);
   assert.equal(h.elements.get('remoteVideo').muted, false);
+});
+
+test('Viewer display name modal validates, saves, sends, and tags chat messages', async () => {
+  const h = createHarness();
+  const ws = h.sockets[0];
+  const modal = h.elements.get('nameModal');
+  const input = h.elements.get('viewerNameInput');
+  const error = h.elements.get('viewerNameError');
+  modal.classList.add('hidden');
+  error.classList.add('hidden');
+
+  await vm.runInContext('startViewer()', h.sandbox);
+  assert.equal(modal.classList.contains('hidden'), false);
+  assert.equal(vm.runInContext('role', h.sandbox), null);
+
+  input.value = '   ';
+  h.elements.get('nameForm').dispatch('submit', { preventDefault() {} });
+  assert.equal(error.classList.contains('hidden'), false);
+  assert.equal(modal.classList.contains('hidden'), false);
+
+  input.value = '  Alex   Rivera  ';
+  h.elements.get('nameForm').dispatch('submit', { preventDefault() {} });
+  await new Promise(r => setTimeout(r, 20));
+  assert.equal(modal.classList.contains('hidden'), true);
+  assert.equal(vm.runInContext('role', h.sandbox), 'viewer');
+  assert.equal(vm.runInContext('displayName', h.sandbox), 'Alex Rivera');
+  assert.equal(h.elements.get('chatIdentity').textContent, 'Alex Rivera');
+  assert.ok(ws.sent.some(m => m.type === 'name' && m.name === 'Alex Rivera'));
+  assert.ok(ws.sent.some(m => m.type === 'role' && m.role === 'viewer' && m.name === 'Alex Rivera'));
+
+  h.elements.get('chatInput').value = 'Hey everyone';
+  vm.runInContext('sendMessage()', h.sandbox);
+  const selfRow = h.elements.get('chatMessages').children[0];
+  assert.equal(selfRow.children[0].textContent, 'Alex Rivera');
+  assert.equal(selfRow.children[1].textContent, 'Hey everyone');
+
+  ws.emit('message', { data: JSON.stringify({ type: 'chat', message: 'Welcome!', sender: 'Host', senderId: 'c1' }) });
+  await new Promise(r => setTimeout(r, 20));
+  const hostRow = h.elements.get('chatMessages').children[1];
+  assert.equal(hostRow.children[0].textContent, 'Host');
+  assert.equal(hostRow.children[0].className, 'chat-author host');
+  assert.equal(hostRow.children[1].textContent, 'Welcome!');
 });

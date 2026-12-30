@@ -9,7 +9,7 @@
     :root {
       --bg:#0f1117; --panel:#171923; --panel-2:#1e2130;
       --text:#e6e6f0; --muted:#9aa0b4; --accent:#8b5cf6; --accent-2:#22d3ee;
-      --danger:#ef4444; --shadow:rgba(0,0,0,.35); --radius:14px;
+      --danger:#ef4444; --shadow:rgba(0,0,0,.35); --radius:8px;
     }
     *{box-sizing:border-box} html,body{height:100%}
     body{
@@ -25,7 +25,7 @@
     /* Topbar */
     .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.15));backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
     .brand{display:flex;align-items:center;gap:12px}
-    .brand-logo{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:transparent;box-shadow:0 4px 18px rgba(139,92,246,.22),0 2px 12px rgba(34,211,238,.14)}
+    .brand-logo{width:32px;height:32px;display:grid;place-items:center;border-radius:6px;background:transparent;box-shadow:0 4px 16px rgba(139,92,246,.2),0 2px 10px rgba(34,211,238,.12)}
     .brand-logo svg{display:block;width:32px;height:32px}
     .brand h1{
       margin:0;
@@ -35,7 +35,7 @@
       position:relative;
       color:var(--text);
     }
-    .pill{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+    .pill{font-size:12px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--muted)}
     @supports ((-webkit-background-clip:text) or (background-clip:text)){
       .brand h1{
         background:linear-gradient(120deg,var(--accent) 0%,rgba(255,255,255,.95) 45%,var(--accent-2) 100%);
@@ -62,10 +62,13 @@
       100%{background-position:0% 50%}
     }
 
-    .btn{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;color:#fff;font-weight:600;background:var(--panel-2);box-shadow:0 4px 16px var(--shadow);transition:transform .06s ease,box-shadow .2s ease,background .2s ease}
-    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px var(--shadow)}
-    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--muted)}
+    .top-actions{display:flex;align-items:center;gap:8px}
+    .btn{cursor:pointer;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:8px 14px;color:#fff;font-size:14px;font-weight:600;background:var(--panel-2);transition:border-color .15s ease,background .15s ease,opacity .15s ease}
+    .btn:hover{background:#262a3d;border-color:rgba(255,255,255,.16)}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent}
+    .btn.primary:hover{opacity:.92}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.14);color:var(--text)}
+    .btn.ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24)}
 
     /* Layout */
     .layout{display:flex;gap:18px;padding:16px 20px;align-items:stretch;flex:1;min-height:0}
@@ -74,18 +77,20 @@
     .video-shell{position:relative;width:100%;aspect-ratio:16/9;background:#0b0d16;border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 40px var(--shadow), inset 0 0 0 1px rgba(255,255,255,.04)}
     .video-shell video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0d16}
 
-    .live-badge{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;padding:6px 10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);border-radius:999px;backdrop-filter:blur(6px)}
+    .live-badge{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;padding:5px 10px;background:rgba(9,11,20,.78);border:1px solid rgba(255,255,255,.12);border-radius:6px;backdrop-filter:blur(6px);font-size:12px;letter-spacing:.03em}
+    .live-badge .viewer-divider{width:1px;height:12px;background:rgba(255,255,255,.2)}
+    .live-badge .viewer-count{font-size:12px;font-weight:500;color:#cbd5e1;letter-spacing:0}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 0 3px rgba(239,68,68,.25)}
 
     .stage-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);font-size:14px;pointer-events:none;z-index:1}
-    .play-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 28px var(--shadow)}
-    .play-fallback:hover{background:rgba(0,0,0,.85)}
+    .play-fallback{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:6px;background:rgba(9,11,20,.82);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 28px var(--shadow)}
+    .play-fallback:hover{background:rgba(9,11,20,.94)}
     .play-fallback svg{width:16px;height:16px;fill:#fff}
-    .viewer-controls{position:absolute;bottom:18px;left:18px;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
-    .ctrl-btn{width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .15s ease,background .15s ease}
+    .viewer-controls{position:absolute;bottom:14px;left:14px;z-index:2;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;background:rgba(9,11,20,.76);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+    .ctrl-btn{width:30px;height:30px;padding:0;border:0;border-radius:4px;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .15s ease,background .15s ease}
     .ctrl-btn:hover{opacity:1;background:rgba(255,255,255,.12)}
     .ctrl-btn svg{width:17px;height:17px;fill:currentColor}
-    .volume-slider{width:76px;accent-color:var(--accent-2);cursor:pointer;margin:0 4px 0 0}
+    .volume-slider{width:76px;accent-color:var(--accent-2);cursor:pointer;margin:0 6px 0 2px}
     @media (max-width:520px){
       .volume-slider{display:none}
     }
@@ -93,22 +98,40 @@
     .overlay{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px}
     .meta{display:flex;gap:10px;align-items:center;padding:12px;background:var(--panel);border-radius:var(--radius);border:1px solid rgba(255,255,255,.06);box-shadow:0 10px 26px var(--shadow)}
     .meta .title{font-weight:700}
-    .settings-wrapper{position:absolute;bottom:18px;right:18px;z-index:2;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:12px}
-    .icon-btn{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center}
-    .icon-btn svg{width:18px;height:18px;fill:#fff;opacity:.8;transition:opacity .2s ease}
+    .settings-wrapper{position:absolute;bottom:14px;right:14px;z-index:2;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px}
+    .icon-btn{width:36px;height:36px;padding:0;border-radius:6px;display:grid;place-items:center;background:rgba(9,11,20,.76);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+    .icon-btn:hover{background:rgba(9,11,20,.92);border-color:rgba(255,255,255,.2)}
+    .icon-btn svg{width:18px;height:18px;fill:#fff;opacity:.85;transition:opacity .2s ease}
     .icon-btn:hover svg{opacity:1}
-    .settings-panel{width:240px;padding:14px;background:var(--panel);border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 28px var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .settings-panel{width:240px;padding:14px;background:var(--panel);border-radius:8px;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 28px var(--shadow);display:flex;flex-direction:column;gap:12px}
     .settings-panel label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:6px}
-    .settings-panel select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#111320;color:var(--text)}
+    .settings-panel select{width:100%;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:#111320;color:var(--text)}
 
     /* Chat */
-    .chat{flex:0 0 360px;max-width:360px;display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:var(--radius);padding:12px;box-shadow:0 12px 32px var(--shadow);border:1px solid rgba(255,255,255,.06);min-height:0}
-    .chat header{display:flex;justify-content:space-between;align-items:center}
-    .chat .messages{flex:1 1 auto;overflow-y:auto;min-height:0;padding-right:4px}
-    .chat .messages p{margin:8px 0;padding:8px 10px;background:var(--panel-2);border:1px solid rgba(255,255,255,.05);border-radius:10px}
-    .chat form{display:flex;gap:8px}
-    .chat input[type="text"]{flex:1;background:#0c0f19;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px 12px;border-radius:10px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-    .chat button[type="submit"]{padding:10px 14px}
+    .chat{flex:0 0 360px;max-width:360px;display:flex;flex-direction:column;gap:10px;background:var(--panel);border-radius:var(--radius);padding:14px;box-shadow:0 12px 32px var(--shadow);border:1px solid rgba(255,255,255,.06);min-height:0}
+    .chat header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .chat-identity{background:transparent;border:0;padding:2px 6px;border-radius:4px;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:color .15s ease,background .15s ease}
+    .chat-identity:hover{color:var(--text);background:rgba(255,255,255,.06)}
+    .chat .messages{flex:1 1 auto;overflow-y:auto;min-height:0;padding:4px 4px 4px 0;display:flex;flex-direction:column;gap:2px}
+    .chat .messages p{margin:0;padding:4px 6px;border-radius:4px;font-size:14px;line-height:1.45;word-break:break-word;color:var(--text);transition:background .12s ease}
+    .chat .messages p:hover{background:rgba(255,255,255,.04)}
+    .chat .chat-author{font-weight:700;margin-right:6px}
+    .chat .chat-author.host::after{content:'HOST';display:inline-block;margin-left:5px;padding:1px 4px;font-size:10px;font-weight:700;letter-spacing:.04em;vertical-align:1px;border-radius:3px;background:rgba(139,92,246,.22);color:#c4b5fd}
+    .chat .chat-text{color:var(--text)}
+    .chat form{display:flex;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+    .chat input[type="text"]{flex:1;background:#0c0f19;border:1px solid rgba(255,255,255,.1);color:var(--text);padding:9px 12px;border-radius:6px;outline:none;font-size:14px}
+    .chat input[type="text"]:focus{border-color:rgba(139,92,246,.65)}
+    .chat button[type="submit"]{padding:9px 14px}
+
+    /* Display name modal */
+    .modal-backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,7,14,.72);backdrop-filter:blur(6px)}
+    .modal-card{width:100%;max-width:380px;background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:14px}
+    .modal-card h2{margin:0;font-size:18px;font-weight:700;color:var(--text)}
+    .modal-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+    .modal-card input[type="text"]{width:100%;background:#0c0f19;border:1px solid rgba(255,255,255,.12);color:var(--text);padding:10px 12px;border-radius:6px;outline:none;font-size:14px}
+    .modal-card input[type="text"]:focus{border-color:rgba(139,92,246,.7)}
+    .modal-error{color:#fca5a5;font-size:13px;margin:0}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 
     [hidden],.hidden{display:none !important}
     .notice{
@@ -137,7 +160,7 @@
     body.mobile .brand h1{font-size:16px}
     body.mobile .pill{font-size:11px;padding:4px 8px}
     body.mobile .top-actions{width:100%;display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:8px}
-    body.mobile .btn{padding:8px 10px;font-size:13px;border-radius:10px}
+    body.mobile .btn{padding:8px 10px;font-size:13px;border-radius:6px}
     body.mobile .layout{padding:12px 12px 16px}
     body.mobile .stage{gap:10px}
     body.mobile .video-shell{aspect-ratio:auto;height:min(56vh, 420px)}
@@ -173,8 +196,8 @@
               <stop offset="100%" stop-color="#22d3ee"/>
             </linearGradient>
             <radialGradient id="nsHalo" cx="50%" cy="50%" r="42%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-              <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.16"/>
+              <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+              <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.14"/>
               <stop offset="100%" stop-color="#171923" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="nsTopL" x1="32" y1="10" x2="26" y2="32" gradientUnits="userSpaceOnUse">
@@ -209,13 +232,8 @@
               <stop offset="0%" stop-color="#22d3ee"/>
               <stop offset="100%" stop-color="#67e8f9"/>
             </linearGradient>
-            <radialGradient id="nsCore" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="45%" stop-color="#e0f2fe" stop-opacity="0.85"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-            </radialGradient>
           </defs>
-          <rect x="2" y="2" width="60" height="60" rx="16" fill="#171923" stroke="url(#nsRim)" stroke-width="2.2"/>
+          <rect x="2" y="2" width="60" height="60" rx="10" fill="#171923" stroke="url(#nsRim)" stroke-width="2.2"/>
           <circle cx="32" cy="32" r="24" fill="url(#nsHalo)"/>
           <!-- 8 crystal facets -->
           <polygon points="32,10 26,26 32,32" fill="url(#nsTopL)"/>
@@ -226,9 +244,6 @@
           <polygon points="54,32 38,38 32,32" fill="url(#nsRightB)"/>
           <polygon points="32,54 26,38 32,32" fill="url(#nsBotL)"/>
           <polygon points="32,54 38,38 32,32" fill="url(#nsBotR)"/>
-          <!-- Center light flare -->
-          <circle cx="32" cy="32" r="9" fill="url(#nsCore)"/>
-          <path d="M32 22 L33.4 30.6 L42 32 L33.4 33.4 L32 42 L30.6 33.4 L22 32 L30.6 30.6 Z" fill="#ffffff" fill-opacity="0.92"/>
         </svg>
       </div>
       <h1>Northstar</h1>
@@ -261,7 +276,8 @@
         <div class="live-badge" id="liveBadge" hidden>
           <span class="dot"></span>
           <strong>LIVE</strong>
-          <span class="pill" id="viewerCount">0 viewers</span>
+          <span class="viewer-divider" aria-hidden="true"></span>
+          <span class="viewer-count" id="viewerCount">0 viewers</span>
         </div>
 
         <div class="viewer-controls" id="viewerControls" role="group" aria-label="Playback controls" hidden>
@@ -320,6 +336,7 @@
     <aside class="chat" aria-label="Live chat">
       <header>
         <strong>Chat</strong>
+        <button type="button" class="chat-identity" id="chatIdentity" hidden title="Change display name"></button>
       </header>
       <div class="messages" id="chatMessages" aria-live="polite"></div>
       <form id="chatForm" autocomplete="off">
@@ -328,6 +345,20 @@
       </form>
     </aside>
   </main>
+
+  <!-- Display name prompt when joining as viewer -->
+  <div class="modal-backdrop hidden" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <form class="modal-card" id="nameForm" autocomplete="off">
+      <h2 id="nameModalTitle">Join as Viewer</h2>
+      <p>Enter a display name so others can tell you apart in chat.</p>
+      <input type="text" id="viewerNameInput" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname" />
+      <p class="modal-error hidden" id="viewerNameError" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="nameCancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Join Stream</button>
+      </div>
+    </form>
+  </div>
 
   <p class='footer-note'>Project Northstar v1.1 Beta. Built with WebRTC, WebSocket, and Node.js by RxFaction</p>
 
@@ -371,6 +402,12 @@
     const chatForm  = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
     const chatMessages = document.getElementById('chatMessages');
+    const chatIdentity = document.getElementById('chatIdentity');
+    const nameModal = document.getElementById('nameModal');
+    const nameForm = document.getElementById('nameForm');
+    const viewerNameInput = document.getElementById('viewerNameInput');
+    const viewerNameError = document.getElementById('viewerNameError');
+    const nameCancelBtn = document.getElementById('nameCancelBtn');
     const secureWarning = document.getElementById('secureWarning');
     const signalStatus = document.getElementById('signalStatus');
     const footerNote = document.querySelector('.footer-note');
@@ -451,6 +488,14 @@
     const WS_RECONNECT_BASE_MS = 1_000;
     const WS_RECONNECT_MAX_MS = 15_000;
     const MAX_CHAT_LENGTH = 1_000;
+    const MAX_DISPLAY_NAME_LENGTH = 24;
+    const AUTHOR_COLORS = ['#a78bfa', '#22d3ee', '#34d399', '#fbbf24', '#f472b6', '#60a5fa', '#fb923c', '#c084fc'];
+    let displayName = '';
+    let pendingViewerJoin = false;
+    try {
+      const savedName = window.localStorage?.getItem('northstar.displayName') || '';
+      if (savedName.trim()) displayName = sanitizeDisplayName(savedName);
+    } catch {}
     let socket = null;
     let wsReconnectAttempts = 0;
     let wsReconnectTimer = null;
@@ -651,8 +696,93 @@
       }
     }
 
+    function sanitizeDisplayName(raw){
+      if (typeof raw !== 'string') return '';
+      return raw.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_DISPLAY_NAME_LENGTH);
+    }
+
+    function updateChatIdentity(){
+      if (!chatIdentity) return;
+      if (role === 'viewer' && displayName) {
+        chatIdentity.textContent = displayName;
+        chatIdentity.hidden = false;
+      } else if (role === 'streamer') {
+        chatIdentity.textContent = displayName || 'Host';
+        chatIdentity.hidden = false;
+      } else {
+        chatIdentity.hidden = true;
+      }
+    }
+
+    function getAuthorColor(seed){
+      if (!seed) return AUTHOR_COLORS[0];
+      let hash = 0;
+      const str = String(seed);
+      for (let i = 0; i < str.length; i += 1) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return AUTHOR_COLORS[Math.abs(hash) % AUTHOR_COLORS.length];
+    }
+
+    function openNameModal({ joinAfter = false } = {}){
+      if (!nameModal) {
+        if (joinAfter) requestLifecycleMode(LIFECYCLE_MODES.VIEWER);
+        return;
+      }
+      pendingViewerJoin = joinAfter;
+      if (viewerNameInput) viewerNameInput.value = displayName || '';
+      if (viewerNameError) {
+        viewerNameError.textContent = '';
+        viewerNameError.classList.add('hidden');
+      }
+      nameModal.classList.remove('hidden');
+      viewerNameInput?.focus();
+      viewerNameInput?.select?.();
+    }
+
+    function closeNameModal(){
+      pendingViewerJoin = false;
+      nameModal?.classList.add('hidden');
+      if (viewerNameError) {
+        viewerNameError.textContent = '';
+        viewerNameError.classList.add('hidden');
+      }
+    }
+
+    nameCancelBtn?.addEventListener('click', closeNameModal);
+    nameModal?.addEventListener('click', (event)=>{
+      if (event.target === nameModal) closeNameModal();
+    });
+    nameForm?.addEventListener('submit', (event)=>{
+      event.preventDefault();
+      const cleaned = sanitizeDisplayName(viewerNameInput?.value || '');
+      if (!cleaned) {
+        if (viewerNameError) {
+          viewerNameError.textContent = 'Please enter a display name.';
+          viewerNameError.classList.remove('hidden');
+        }
+        viewerNameInput?.focus();
+        return;
+      }
+      displayName = cleaned;
+      try { window.localStorage?.setItem('northstar.displayName', displayName); } catch {}
+      const shouldJoin = pendingViewerJoin;
+      closeNameModal();
+      updateChatIdentity();
+      safeSend({ type: 'name', name: displayName });
+      if (shouldJoin) {
+        requestLifecycleMode(LIFECYCLE_MODES.VIEWER);
+      }
+    });
+    chatIdentity?.addEventListener('click', ()=>{
+      openNameModal({ joinAfter: false });
+    });
+
     function sendRoleState(){
-      safeSend({ type: 'role', role: role || 'unknown' });
+      const payload = { type: 'role', role: role || 'unknown' };
+      if (displayName) payload.name = displayName;
+      safeSend(payload);
     }
 
     // Let the streamer adjust resolution/bitrate while live
@@ -693,7 +823,10 @@
       closeSettingsPanel();
     });
     document.addEventListener('keydown', event=>{
-      if (event.key === 'Escape') closeSettingsPanel();
+      if (event.key === 'Escape') {
+        closeSettingsPanel();
+        if (nameModal && !nameModal.classList.contains('hidden')) closeNameModal();
+      }
     });
 
 
@@ -955,7 +1088,12 @@
         }
       }
       if (data.type === 'chat') {
-        if (typeof data.message === 'string') appendMessage(data.message);
+        if (typeof data.message === 'string') {
+          appendMessage(data.message, {
+            sender: typeof data.sender === 'string' ? data.sender : null,
+            senderId: typeof data.senderId === 'string' ? data.senderId : null
+          });
+        }
       }
     }
 
@@ -1712,6 +1850,7 @@
 
       role = null;
       sendRoleState();
+      updateChatIdentity();
       closeAllStreamerPeers();
       cleanupViewerConnection();
 
@@ -1743,6 +1882,7 @@
       role = 'viewer';
       streamerId = null;
       sendRoleState();
+      updateChatIdentity();
       localEl.srcObject = null;
       localEl.classList.add('hidden');
       remoteEl.classList.add('hidden');
@@ -1830,6 +1970,7 @@
         streamerId = null;
         setLifecycleState(LIFECYCLE_STATES.PUBLISHING);
         sendRoleState();
+        updateChatIdentity();
 
         localEl.srcObject = localStream;
         localEl.classList.remove('hidden');
@@ -1908,7 +2049,8 @@
     }
 
     function startViewer(){
-      return requestLifecycleMode(LIFECYCLE_MODES.VIEWER);
+      openNameModal({ joinAfter: true });
+      return Promise.resolve();
     }
 
     function stopAll(){
@@ -2336,8 +2478,21 @@
       return tracks;
     }
 
-    function appendMessage(msg){
-      const p = document.createElement('p'); p.textContent = msg;
+    function appendMessage(msg, { sender = null, senderId = null, isHost = false } = {}){
+      const p = document.createElement('p');
+      if (sender) {
+        const author = document.createElement('span');
+        author.className = isHost || sender === 'Host' ? 'chat-author host' : 'chat-author';
+        author.textContent = sender;
+        if (author.style) author.style.color = getAuthorColor(senderId || sender);
+        const text = document.createElement('span');
+        text.className = 'chat-text';
+        text.textContent = msg;
+        p.appendChild(author);
+        p.appendChild(text);
+      } else {
+        p.textContent = msg;
+      }
       chatMessages.appendChild(p); chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
@@ -2357,7 +2512,12 @@
         setSignalStatus('Unable to send chat while signaling is disconnected.');
         return;
       }
-      appendMessage(`You: ${message}`);
+      const selfName = displayName || (role === 'streamer' ? 'Host' : (role === 'viewer' ? 'Viewer' : 'You'));
+      appendMessage(message, {
+        sender: selfName,
+        senderId: clientId || selfName,
+        isHost: role === 'streamer'
+      });
       chatInput.value = '';
     }
 
