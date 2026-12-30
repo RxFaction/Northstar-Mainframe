@@ -1,6 +1,6 @@
 # Northstar Architecture
 
-This document describes architecture as of the v1.0 Beta implementation.
+This document describes the v1.0 Beta implementation. It is the behavioral reference for testing and the planned client refactor.
 
 ## Product model
 

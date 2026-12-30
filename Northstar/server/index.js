@@ -19,7 +19,18 @@ const HTTP_PORT = process.env.PORT || 3000;
 const USE_HTTPS = String(process.env.USE_HTTPS || '').toLowerCase() === 'true' || process.env.USE_HTTPS === '1';
 const SSL_KEY_PATH = process.env.SSL_KEY || path.join(__dirname, 'certs', 'key.pem');
 const SSL_CERT_PATH = process.env.SSL_CERT || path.join(__dirname, 'certs', 'cert.pem');
-const INDEX_FILE = path.join(__dirname, '..', 'index.html');
+const CLIENT_DIR = path.join(__dirname, '..', 'client');
+const STATIC_ASSETS = new Map([
+  ['/', { filePath: path.join(__dirname, '..', 'index.html'), contentType: 'text/html; charset=utf-8' }],
+  ['/index.html', { filePath: path.join(__dirname, '..', 'index.html'), contentType: 'text/html; charset=utf-8' }],
+  ['/client/styles.css', { filePath: path.join(CLIENT_DIR, 'styles.css'), contentType: 'text/css; charset=utf-8' }],
+  ['/client/ui.js', { filePath: path.join(CLIENT_DIR, 'ui.js'), contentType: 'application/javascript; charset=utf-8' }],
+  ['/client/lifecycle.js', { filePath: path.join(CLIENT_DIR, 'lifecycle.js'), contentType: 'application/javascript; charset=utf-8' }],
+  ['/client/signaling.js', { filePath: path.join(CLIENT_DIR, 'signaling.js'), contentType: 'application/javascript; charset=utf-8' }],
+  ['/client/ice-candidates.js', { filePath: path.join(CLIENT_DIR, 'ice-candidates.js'), contentType: 'application/javascript; charset=utf-8' }],
+  ['/client/quality-controller.js', { filePath: path.join(CLIENT_DIR, 'quality-controller.js'), contentType: 'application/javascript; charset=utf-8' }],
+  ['/client/peer-manager.js', { filePath: path.join(CLIENT_DIR, 'peer-manager.js'), contentType: 'application/javascript; charset=utf-8' }]
+]);
 const MAX_WS_PAYLOAD = 64 * 1024;
 const MAX_CHAT_LENGTH = 1000;
 const MAX_DISPLAY_NAME_LENGTH = 24;
@@ -34,17 +45,21 @@ const ALLOWED_ORIGINS = new Set(
     .filter(Boolean)
 );
 
-// Cache the single self-contained browser asset in memory to avoid disk reads per request.
-let cachedIndexHtml = null;
-try {
-  cachedIndexHtml = fs.readFileSync(INDEX_FILE);
-} catch (err) {
-  console.error('[Northstar] Failed to preload index.html', err);
+// Cache allowlisted browser assets in memory to avoid disk reads per request.
+const cachedAssets = new Map();
+for (const [route, asset] of STATIC_ASSETS) {
+  try {
+    cachedAssets.set(asset.filePath, fs.readFileSync(asset.filePath));
+  } catch (err) {
+    if (route === '/') {
+      console.error('[Northstar] Failed to preload index.html', err);
+    }
+  }
 }
 
-function sendIndexResponse(req, res, data) {
+function sendAssetResponse(req, res, contentType, data) {
   res.writeHead(200, {
-    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Type': contentType,
     'Content-Length': data.length,
     'X-Content-Type-Options': 'nosniff'
   });
@@ -67,29 +82,31 @@ function handleRequest(req, res) {
     return;
   }
 
-  // Northstar currently has one self-contained browser asset. Keep the HTTP
-  // surface explicitly allowlisted so server source, package files, and TLS
-  // credentials can never be reached through the static-file handler.
-  if (pathname !== '/' && pathname !== '/index.html') {
+  // Keep the HTTP surface explicitly allowlisted so server source,
+  // package files, and TLS credentials can never be reached through the
+  // static-file handler.
+  const asset = STATIC_ASSETS.get(pathname);
+  if (!asset) {
     res.writeHead(404);
     res.end('Not Found');
     return;
   }
 
-  if (cachedIndexHtml) {
-    sendIndexResponse(req, res, cachedIndexHtml);
+  const cached = cachedAssets.get(asset.filePath);
+  if (cached) {
+    sendAssetResponse(req, res, asset.contentType, cached);
     return;
   }
 
-  fs.readFile(INDEX_FILE, (err, data) => {
+  fs.readFile(asset.filePath, (err, data) => {
     if (err) {
-      console.error('[Northstar] Failed to read index.html', err);
+      console.error(`[Northstar] Failed to read ${pathname}`, err);
       res.writeHead(500);
       res.end('Internal Server Error');
       return;
     }
-    cachedIndexHtml = data;
-    sendIndexResponse(req, res, data);
+    cachedAssets.set(asset.filePath, data);
+    sendAssetResponse(req, res, asset.contentType, data);
   });
 }
 

@@ -5,7 +5,12 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const HTML_PATH = path.resolve(__dirname, '..', '..', 'index.html');
-const SCRIPT_SOURCE = fs.readFileSync(HTML_PATH, 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+const CLIENT_ROOT = path.resolve(__dirname, '..', '..');
+const HTML_SOURCE = fs.readFileSync(HTML_PATH, 'utf8');
+const SCRIPT_SOURCE = Array.from(
+  HTML_SOURCE.matchAll(/<script\s+src="(\/client\/[^"]+)"><\/script>/g),
+  match => fs.readFileSync(path.join(CLIENT_ROOT, match[1]), 'utf8')
+).join('\n');
 
 function createHarness({ withAudioContext = true, withDisplayMedia = true, rejectPlay = false } = {}) {
   const createdPeers = [];
