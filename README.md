@@ -12,7 +12,8 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 
 ![Northstar live desktop interface](docs/assets/screenshots/desktop-live.png)
 
-## v1.1 Beta Highlights
+## v1.2 Highlights
+- **Modular client architecture:** Split the browser client from a single monolithic HTML file into dedicated modules under `Northstar/client/` (`styles.css`, `ui.js`, `ice-candidates.js`, `quality-controller.js`, `peer-manager.js`, `lifecycle.js`, and `signaling.js`).
 
 - **Refined UI & branding:** Zero-asset inline SVG Dark Glass Emblem logo (crisp crystal star without the white center flare), bold topbar wordmark, clean non-pill controls, flat unboxed chat lines with color-coded senders, settings gear/panel anchored inside the stream window, hidden idle `LIVE` badge, and clear empty-state messages.
 - **Viewer display names:** Clicking **Join as Viewer** prompts for a display name (sanitized server-side, up to 24 characters) to differentiate viewers in chat. Viewers can click their name in the chat header to update it anytime, while streamers appear with a `HOST` badge.
@@ -38,7 +39,7 @@ Self-hostable P2P live streaming with WebRTC + WebSocket signaling. Zero CDN. Co
 ## How It Works
 
 - **Server (`Northstar/server/index.js`):** Serves the allowlisted browser client on port `3000` by default, assigns client IDs, enforces signaling rules, and relays offers, answers, ICE candidates, and chat.
-- **Client (`Northstar/index.html`):** Captures the stream with `getDisplayMedia()` (plus optional `getUserMedia()` mic audio), mixes audio when both sources exist, creates WebRTC peer connections, and owns recovery, playback controls, and quality adaptation.
+- **Client (`Northstar/index.html` & `Northstar/client/`):** Captures the stream with `getDisplayMedia()` (plus optional `getUserMedia()` mic audio), mixes audio when both sources exist, creates WebRTC peer connections, and owns recovery, playback controls, and quality adaptation.
 - **Single global session:** Northstar intentionally has no rooms. One active streamer publishes directly to every viewer through a separate peer connection.
 
 Media never passes through the Node.js server. See [Architecture](docs/ARCHITECTURE.md) for the signaling protocol, recovery model, lifecycle invariants, and planned module boundaries.
@@ -145,7 +146,7 @@ On macOS/Linux, run `npm test`. It covers HTTP allowlist rules, malformed/primit
 
 ## Security scope
 
-- Static serving exposes only `/` and `/index.html`; server source, package files, setup scripts, tests, and TLS material are not web-accessible.
+- Static serving exposes only `/`, `/index.html`, and the allowlisted `/client/` assets; server source, package files, setup scripts, tests, and TLS material are not web-accessible.
 - WebSocket upgrades validate `Origin`, cap payloads at `64 KB`, validate message envelopes and chat lengths, rate-limit chat (`10` messages / `5s`), lock the active streamer slot, and restrict SDP/ICE relay strictly between the active streamer and viewers.
 - Local private keys are ignored by Git.
 - Northstar still has no user authentication or `STREAM_KEY` enforcement yet, so treat the Beta as a trusted private deployment until authentication is added. Use a domain and trusted certificate rather than a self-signed certificate for a public deployment.
@@ -154,7 +155,7 @@ On macOS/Linux, run `npm test`. It covers HTTP allowlist rules, malformed/primit
 
 - Optional `STREAM_KEY` / user authentication and access control.
 - Env-configured TURN relay for restrictive WAN paths.
-- Split `Northstar/index.html` into lifecycle, signaling, peer, ICE, quality, and UI ES modules and enable strict CSP headers.
+- Enable strict CSP headers.
 - Connection diagnostics HUD (codec, FPS, bitrate, RTT, `qualityLimitationReason`).
 - Public deployment with trusted HTTPS and enforced Secure WebSockets.
 - Persistent chat, authenticated accounts, and community features.
