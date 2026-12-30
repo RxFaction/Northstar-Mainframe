@@ -1,6 +1,6 @@
 # Northstar Architecture
 
-This document describes the v1.0 Beta implementation. It is the behavioral reference for testing and the planned client refactor.
+This document describes the v1.2 Beta implementation and serves as the behavioral reference for testing and maintenance.
 
 ## Product model
 
@@ -17,7 +17,8 @@ Northstar is currently designed for trusted, small self-hosted broadcasts. It ha
 
 | Path | Responsibility |
 | --- | --- |
-| `Northstar/index.html` | UI, media capture, WebRTC peers, signaling client, recovery, and adaptive quality |
+| `Northstar/index.html` | HTML shell and asset entry point |
+| `Northstar/client/` | Modular client assets (`styles.css`, `ui.js`, `lifecycle.js`, `signaling.js`, `peer-manager.js`, `ice-candidates.js`, `quality-controller.js`) |
 | `Northstar/server/index.js` | Allowlisted static serving plus WebSocket identity and signaling relay |
 | `Northstar/setup/start.mjs` | Cross-platform HTTP/HTTPS launcher and URL discovery |
 | `Northstar/setup/setup-https.mjs` | Safe generation and rotation of host-local self-signed TLS material |
@@ -121,15 +122,14 @@ An SFU is the likely next media architecture if broadcasts need to grow beyond a
 - Treat `disconnected` as recoverable and `failed` as an ICE-restart signal.
 - Keep the quality profile as a ceiling and adaptation state per viewer.
 
-## Planned client separation
+## Client module layout
 
-Before splitting `index.html`, retain regression tests for signaling races, candidate ordering, lifecycle transitions, and adaptation. Natural module boundaries are:
+The browser client is split from `Northstar/index.html` into dedicated modules under `Northstar/client/`, while preserving the invariants above and regression tests for signaling races, candidate ordering, lifecycle transitions, and adaptation:
 
+- `styles.css`
 - `ui.js`
 - `lifecycle.js`
 - `signaling.js`
 - `peer-manager.js`
 - `ice-candidates.js`
 - `quality-controller.js`
-
-The refactor should preserve the invariants above before changing behavior.
